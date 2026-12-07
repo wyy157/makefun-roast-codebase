@@ -2,6 +2,7 @@
 
 Writes a single-line roast of a messy codebase to /output/entry.txt.
 Stdlib only. The entry must be 1-180 characters (the competition gate).
+Gate rule: the entry must be exactly one line of 1-180 characters.
 """
 
 import os
@@ -19,6 +20,7 @@ def main() -> None:
     assert text.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        # Write the entry verbatim, exactly as defined above.
         f.write(text)
     print(f"Wrote /output/entry.txt ({len(text)} chars): {text}")
 
